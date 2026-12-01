@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Modern ve mobil uyumlu HTML5 web sitesi şablonu.">
+    <title>Marka Adı | Modern Web Sitesi</title>
+    <style>
+        /* Genel Ayarlar ve Değişkenler */
+        :root {
+            --ana-renk: #2563eb;
+            --ikincil-renk: #1e40af;
+            --koyu-metin: #1f2937;
+            --acik-metin: #6b7280;
+            --arka-plan: #f9fafb;
+            --beyaz: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            color: var(--koyu-metin);
+            background-color: var(--arka-plan);
+            line-height: 1.6;
+        }
+
+        /* Üst Menü (Header & Nav) */
+        header {
+            background-color: var(--beyaz);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--ana-renk);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--koyu-metin);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--ana-renk);
+        }
+
+        /* Giriş / Karşılama Alanı (Hero Section) */
+        .hero {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            color: var(--beyaz);
+            padding: 100px 20px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 650px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--beyaz);
+            color: var(--ana-renk);
+            padding: 14px 32px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Bölümler Ortak Yapı */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--acik-metin);
+            max-width: 600px;
+            margin: 0 auto 50px;
+        }
+
+        /* Hizmetler / Özellikler Kartları */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--beyaz);
+            padding: 35px 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.04);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            margin-bottom: 12px;
+            color: var(--ana-renk);
+        }
+
+        .card p {
+            color: var(--acik-metin);
+        }
+
+        /* Hakkımızda Bölümü */
+        .about {
+            background-color: var(--beyaz);
+        }
+
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        /* İletişim Formu */
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--beyaz);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--ana-renk);
+        }
+
+        .btn-submit {
+            width: 100%;
+            background-color: var(--ana-renk);
+            color: var(--beyaz);
+            border: none;
+            padding: 14px;
+            font-size: 1rem;
+            font-weight: 700;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--ikincil-renk);
+        }
+
+        /* Alt Bilgi (Footer) */
+        footer {
+            background-color: #111827;
+            color: #9ca3af;
+            text-align: center;
+            padding: 30px 20px;
+            font-size: 0.9rem;
+        }
+
+        /* Mobil Uyumluluk */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .nav-links {
+                display: none; /* Basitlik adına mobilde gizlendi, istenirse hamburger menü eklenebilir */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Üst Menü -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">MARKAM</a>
+                <ul class="nav-links">
+                    <li><a href="#anasayfa">Ana Sayfa</a></li>
+                    <li><a href="#hizmetler">Hizmetler</a></li>
+                    <li><a href="#hakkimizda">Hakkımızda</a></li>
+                    <li><a href="#iletisim">İletişim</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Ana Karşılama Alanı -->
+    <main>
+        <section id="anasayfa" class="hero">
+            <div class="container">
+                <h1>Dijital Dünyada Güçlü Bir Başlangıç Yapın</h1>
+                <p>Modern tasarım, hızlı altyapı ve kullanıcı odaklı çözümlerle projelerinizi bir üst seviyeye taşıyoruz.</p>
+                <a href="#iletisim" class="btn">Hemen İletişime Geçin</a>
+            </div>
+        </section>
+
+        <!-- Hizmetler Bölümü -->
+        <section id="hizmetler">
+            <div class="container">
+                <h2 class="section-title">Neler Yapıyoruz?</h2>
+                <p class="section-subtitle">İhtiyaçlarınıza özel, ölçeklenebilir ve sonuç odaklı hizmetler sunuyoruz.</p>
+                
+                <div class="grid-3">
+                    <article class="card">
+                        <h3>Web Tasarım</h3>
+                        <p>Tüm cihazlarla tam uyumlu, modern ve estetik arayüz tasarımları oluşturuyoruz.</p>
+                    </article>
+                    <article class="card">
+                        <h3>Yazılım Geliştirme</h3>
+                        <p>Hızlı, güvenli ve SEO uyumlu web uygulamaları ile iş süreçlerinizi kolaylaştırıyoruz.</p>
+                    </article>
+                    <article class="card">
+                        <h3>Dijital Danışmanlık</h3>
+                        <p>Markanızın çevrimiçi görünürlüğünü artıracak stratejik yol haritaları çiziyoruz.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Hakkımızda Bölümü -->
+        <section id="hakkimizda" class="about">
+            <div class="container">
+                <h2 class="section-title">Hakkımızda</h2>
+                <div class="about-content">
+                    <p>Deneyimli ekibimizle birlikte, işletmelerin ve bireylerin dijital dünyadaki hedeflerine ulaşmalarına yardımcı oluyoruz. Sadeliği, hızı ve kaliteyi her projemizin merkezine koyuyoruz.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- İletişim Bölümü -->
+        <section id="iletisim">
+            <div class="container">
+                <h2 class="section-title">Bize Ulaşın</h2>
+                <p class="section-subtitle">Sorularınız veya proje talepleriniz için aşağıdaki formu doldurabilirsiniz.</p>
+                
+                <form class="contact-form" onsubmit="event.preventDefault(); alert('Mesajınız başarıyla alındı!'); this.reset();">
+                    <div class="form-group">
+                        <label for="name">Adınız Soyadınız</label>
+                        <input type="text" id="name" name="name" required placeholder="Örn: Ahmet Yılmaz">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">E-posta Adresiniz</label>
+                        <input type="email" id="email" name="email" required placeholder="ornek@alanadi.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Mesajınız</label>
+                        <textarea id="message" name="message" rows="5" required placeholder="Mesajınızı buraya yazın..."></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit">Mesajı Gönder</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Alt Bilgi -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Markam. Tüm hakları saklıdır.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
